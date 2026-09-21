@@ -1,0 +1,55 @@
+# --- Secrets / credentials: never commit ---
+*.json
+!package.json
+!package-lock.json
+!tsconfig*.json
+!**/tsconfig*.json
+*-key.json
+*credentials*
+*.pem
+*.p12
+.env
+.env.*
+!.env.example
+kubeconfig*
+*.kubeconfig
+
+# --- Terraform ---
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfplan
+terraform.tfvars
+*.auto.tfvars
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# --- Python ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# --- Node ---
+node_modules/
+.cache/
+build/
+dist/
+.remix/
+
+# --- Editors / OS ---
+.DS_Store
+Icon?
+.idea/
+.vscode/
+*.swp
+
+# --- Large media (track via LFS or link instead) ---
+# docs/recordings/*.mp4
