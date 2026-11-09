@@ -1,7 +1,0 @@
-# Copy to terraform.tfvars (git-ignored) and fill in.
-# db_password: export TF_VAR_db_password=... instead of writing it here.
-
-project_id     = "your-gcp-project-id"
-region         = "europe-west1"
-backend_image  = "europe-west1-docker.pkg.dev/your-gcp-project-id/three-data/backend:latest"
-frontend_image = "europe-west1-docker.pkg.dev/your-gcp-project-id/three-data/frontend:latest"
