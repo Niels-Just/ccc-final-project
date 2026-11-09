@@ -15,6 +15,23 @@ resource "google_compute_subnetwork" "connector" {
   ip_cidr_range = "10.30.0.0/28"
 
   private_ip_google_access = true # lets VPC traffic reach Google APIs and *.run.app without a public IP
+
+  log_config { # VPC flow logs
+    aggregation_interval = "INTERVAL_10_MIN"
+  }
+}
+
+# Explicit deny-all ingress instead of relying on the implied default.
+# Google adds its own higher-priority rules for the connector.
+resource "google_compute_firewall" "deny_all_ingress" {
+  name          = "tf-deny-all-ingress"
+  network       = google_compute_network.vpc.id
+  direction     = "INGRESS"
+  priority      = 65534
+  source_ranges = ["0.0.0.0/0"]
+  deny {
+    protocol = "all"
+  }
 }
 
 resource "google_vpc_access_connector" "connector" {
@@ -58,6 +75,11 @@ resource "google_sql_database_instance" "db" {
     ip_configuration {
       ipv4_enabled    = false # no public IP
       private_network = google_compute_network.vpc.id
+      ssl_mode        = "ENCRYPTED_ONLY" # the Cloud SQL connector already uses TLS
+    }
+    backup_configuration {
+      enabled            = true
+      binary_log_enabled = true # point-in-time recovery for MySQL
     }
     database_flags {
       name  = "cloudsql_iam_authentication"
