@@ -2,5 +2,8 @@
 
 | ID | What the AI got wrong | How we caught it | Fix / outcome |
 |----|-----------------------|------------------|---------------|
-| FL-1 | Gave a curl POST example with `"correct_answer":"answer1"`; the column is an INT index, so the request returned 500 (A-4) | The 500 persisted after the DB fixes; reading `app.py` showed `correct_answer INT` | Use the index (`1`); the frontend form already sends a number |
-| FL-2 | Warned that the Cloud SQL instance (Enterprise Plus, 8 vCPU) cost ~$700/month and suggested downsizing it (A-4) | `gcloud sql instances patch` failed: it is a free-trial instance that can't change tier | Kept the instance; noted the trial end date must be tracked before the 30 Nov evaluation |
+| FL-1 | Its curl example sent `"correct_answer":"answer1"`, but the column is an INT, so POST returned 500 (A-2) | The 500 remained after the database fixes; `app.py` defines `correct_answer INT` | Send the index (`1`) |
+| FL-2 | The CI it wrote gave the Gitleaks job no permissions, so the scan failed on every pull request. It had only checked a push to `main` (A-1) | Required check failed on PR #1: "Resource not accessible by integration" | A teammate added read permissions (commit bbd5f08) |
+| FL-3 | The CI it wrote linted the backend before the backend existed; the course code fails that lint (3 errors) (A-1) | Required check failed on PR #2 | Lint job removed (commit eb5e773). Trade-off: the backend is no longer linted in CI |
+| FL-4 | It told us to deploy to the Terraform service name, but Terraform had been destroyed. `gcloud run services update` silently created a new, empty service with no database settings (A-4) | The deploy output showed revision `00001`; the service list showed the real services had different names | Deleted the empty service and deployed to the real backend. Lesson: check what is running before deploying |
+| FL-5 | Its code snippet repeated the `if __name__ == "__main__"` block, so `app.py` ended up with it twice (A-4) | Reviewing the git diff before deploying | Removed the duplicate; `py_compile` passed |

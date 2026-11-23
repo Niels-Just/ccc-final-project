@@ -2,6 +2,7 @@ from __future__ import annotations
 from flask import Flask, request, Response
 import datetime
 import logging
+import json
 import os
 import sqlalchemy
 
@@ -142,6 +143,17 @@ def save_question(db: sqlalchemy.engine.base.Engine, question: str, answer1: str
         status=200,
         response=f"Question successfully saved at time {time_cast}!",
     )
+
+@app.route("/health")
+def health():
+    return "OK", 200
+
+@app.after_request
+def log_questions(resp):
+    if request.path == "/questions":
+        print(json.dumps({"severity": "INFO", "event": "questions_request",
+                          "method": request.method, "status": resp.status_code}), flush=True)
+    return resp
 
 
 if __name__ == "__main__":
