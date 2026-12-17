@@ -9,6 +9,7 @@
 *.pem
 *.p12
 .env
+*.log
 .env.*
 !.env.example
 kubeconfig*
