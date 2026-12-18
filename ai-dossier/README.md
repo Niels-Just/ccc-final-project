@@ -1,9 +1,10 @@
-# AI dossier (10% of grade)
+# AI dossier
 
-Format follows Appendix A of the course outline. Keep it running – log as you go, not at the end.
+Appendix A and B of the portfolio report, kept next to the code they describe.
 
-- `interaction-log.md` – one row per **significant** AI interaction (analysis / programming / problem solving; not web-search equivalents)
-- `failure-journal.md` – at least **3 team entries** where the AI was wrong, hallucinated, insecure or off-spec
-- `model-comparison.csv` – at least **1 required entry**: same task on Gemini and one other model, one row per run, plus a short verdict paragraph in `model-comparison.md`
+- `interaction-log.md`: every significant AI interaction (A-1 to A-7), with prompt, output, verification and decision
+- `failure-journal.md`: AI output that was wrong, insecure or off-spec, and how we caught it (FL-1 to FL-8)
+- `model-comparison.csv` and `model-comparison.md`: the same §6.2 Terraform task on Gemini and Claude, scored, with our verdict (A.3)
+- `chat-logs/`: the sanitised chat logs behind the entries (B1 to B6)
 
-Rules: never paste credentials into a prompt; sanitise logs before sharing; treat every prompt as public.
+No credentials were shared in any prompt. Passwords, tokens and keys in the logs are replaced by `[REDACTED]`.

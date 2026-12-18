@@ -14,4 +14,3 @@
 - [ ] CI is green (terraform validate, Checkov, Gitleaks)
 - [ ] No credentials, keys, `.tfstate` or unsanitised logs in the diff
 - [ ] Any AI failure discovered is recorded in `ai-dossier/failure-journal.md`
-- [ ] Relevant `docs/exercises/*.md` updated (description / reflection / architecture evolution)

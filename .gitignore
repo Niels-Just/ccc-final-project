@@ -51,6 +51,3 @@ Icon?
 .idea/
 .vscode/
 *.swp
-
-# --- Large media (track via LFS or link instead) ---
-# docs/recordings/*.mp4
