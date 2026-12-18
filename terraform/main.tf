@@ -85,6 +85,10 @@ resource "google_sql_database_instance" "db" {
       name  = "cloudsql_iam_authentication"
       value = "on"
     }
+    database_flags {
+      name  = "skip_show_database" # CKV_GCP_138: users only see databases they have privileges on
+      value = "on"
+    }
   }
 }
 
