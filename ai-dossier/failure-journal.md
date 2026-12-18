@@ -1,5 +1,14 @@
 # A.2 Failure journal (≥ 3 team entries)
 
+AI output that was wrong or off-spec, and how we caught it. Interaction IDs refer to [`interaction-log.md`](interaction-log.md).
+
 | ID | What the AI got wrong | How we caught it | Fix / outcome |
 |----|-----------------------|------------------|---------------|
-| FL-1 | | | |
+| FL-1 | Its curl example sent `"correct_answer":"answer1"`, but the column is an INT, so POST returned 500 (A-2) | The 500 remained after the database fixes; `app.py` defines `correct_answer INT` | Send the index (`1`) ([B.2](chat-logs/B2_A-2_A-3_2026-09-28_section-2.md)) |
+| FL-2 | The CI it wrote gave the Gitleaks job no permissions, so the scan failed on every pull request. It had only checked a push to main (A-1) | Required check failed on PR #1: "Resource not accessible by integration" | A teammate added read permissions (commit bbd5f08) ([B.1](chat-logs/B1_A-1_2026-09-21_repository-setup.md)) |
+| FL-3 | The CI it wrote linted the backend before the backend existed; the course code fails that lint (3 errors) (A-1) | Required check failed on PR #2 | Lint job removed (commit eb5e773). Trade-off: the backend is no longer linted in CI ([B.1](chat-logs/B1_A-1_2026-09-21_repository-setup.md)) |
+| FL-4 | Its commands to downsize the stopped Cloud SQL instance were invalid: resize while stopped, start and edition change in one command, and a smaller disk (A-5) | gcloud and the console rejected each attempt | Edition switch and resize done as separate steps, disk kept at its size; instance checked afterwards ([B.4](chat-logs/B4_A-5_2026-11-02_cloud-sql-downsizing.md)) |
+| FL-5 | Left out the connector size in `main.tf`; `terraform validate` passed, but the API rejected it on apply (A-6) | apply error: "A Connector must specify either max_throughput or max_instances" | Added min/max instances; deleted the broken leftover connector ([B.5](chat-logs/B5_A-6_2026-11-09_terraform.md)) |
+| FL-6 | Left out Private Google Access on the subnet, so frontend calls to the backend hung for about 2 minutes (A-6) | End-to-end test: page kept loading; logs showed 500 after 127 s | `private_ip_google_access = true` ([B.5](chat-logs/B5_A-6_2026-11-09_terraform.md)) |
+| FL-7 | Did not account for the IAM database user having no MySQL privileges (A-6) | Backend logs: "Access denied … to database 'quiz'" | Role granted by hand in Cloud SQL. Trade-off: broader than needed, not in code ([B.5](chat-logs/B5_A-6_2026-11-09_terraform.md)) |
+| FL-8 | Told us to deploy to the Terraform service name after the stack was destroyed, so the update silently created a new, empty service (A-7) | Deploy output showed a first revision; service list showed different names | Deleted the empty service, deployed to the real backend. Lesson: check what runs before deploying ([B.6](chat-logs/B6_A-7_2026-11-16_monitoring.md)) |
