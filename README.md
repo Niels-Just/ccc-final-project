@@ -4,15 +4,24 @@ Three-tier web application ("Three Data") on Google Cloud, incrementally secured
 governed, converted to Infrastructure as Code and made observable.
 Course: Cloud Computing Continuum, SDU, autumn 2026.
 
-## Team
+## Group 6
 
-| Name | GitHub | Role |
-|------|--------|------|
-| Niels Just | @Niels-Just | |
-|  |  |  |
-|  |  |  |
+- Niels-Just Neve Sonne
+- Peter Gynther Wibroe Leth
+- Christian Bendt Bendix
+- Tobias Gaifort Hansen
+- Josefine Juul Christensen
+- Daniel Fríði Lykke Mortensen
 
-**GCP project id:** `TODO`  **Region:** `europe-west1` (TODO)
+Supervisor: Mahyar T. Moghaddam
+
+**GCP project id:** `cloud-computing-continuum-51`  **Region:** `europe-west1` (Cloud SQL in `europe-west4`, see report §8)
+
+## Hand-in (18 December 2026)
+
+The portfolio report, the screen recordings and the individual essays are handed in as files
+alongside the report. This repository holds the code, the Terraform, the CI pipeline, the
+§8 diagrams and the AI dossier that the report refers to.
 
 ## Repository layout
 
@@ -21,8 +30,7 @@ app/backend/        Flask REST API (Cloud Run)         – from the course GitLa
 app/frontend/       Remix frontend (Cloud Run)         – from the course GitLab repo
 terraform/          §6 Infrastructure as Code
 docs/exercises/     One markdown file per exercise section – drafts of the portfolio
-docs/architecture/  §8 diagrams (8_Architecture_Conceptual.png, 8_Architecture_GCP.png)
-docs/recordings/    Proof-of-completion screen recordings (see naming below)
+docs/architecture/  §8 diagrams (draw.io sources + PNG exports)
 ai-dossier/         Interaction log, failure journal, model comparison (Appendix A)
 essays/             Individual reflective essays (one per member)
 .github/workflows/  CI pipeline: terraform fmt/validate + security scanning
@@ -38,21 +46,11 @@ essays/             Individual reflective essays (one per member)
 | AI dossier | 10% | with portfolio |
 | Individual reflective essay (~2400 chars) | 10% | with portfolio |
 
-## Proof recordings
+## Proof of completion
 
-Save recordings in `docs/recordings/`, named after the section:
-
-```
-2_Building_the_Three_Data_App.mp4
-3_Securing_the_Three_Data_App.mp4
-4_Secure_Cross_VPC_Communication.mp4
-5_Setting_Up_Access_Controls.mp4        (5.4 has no video – reflection only)
-6_Convert_to_Terraform.mp4
-7_Observability_and_Monitoring.mp4
-```
-
-§8 has no video; provide diagrams in `docs/architecture/` instead.
-Large recordings: consider Git LFS or link to a shared drive from the exercise doc.
+Screen recordings (§2, §3) are too large for Git and are handed in alongside the report.
+Screenshots for §4–§7 are in Appendix C of the report. §8 has no video; its diagrams are
+in `docs/architecture/`.
 
 ## Working rules (from the course GenAI policy)
 

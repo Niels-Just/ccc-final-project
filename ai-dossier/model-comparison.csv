@@ -1,1 +1,3 @@
 run_id,task,tool_model,mode,outcome_score,scanner_findings,time_min,edits_needed,verdict
+MC-1,§6.2 Terraform main.tf,Gemini 4 Neon,chat,5/10,"7 failed, 19 passed (Checkov), 0 secrets",0.5,4,"Fast and passes validate, but hits FL-5, FL-6 and Cloud Run deletion protection"
+MC-2,§6.2 Terraform main.tf,Claude Opus 5.5,chat (tool blocked),9/10,"4 failed, 22 passed (Checkov), 0 secrets",1.1,1,"Recommended for §6.2. Avoids FL-5 to FL-7 and sets SSL, backups and connector size"
