@@ -19,9 +19,10 @@ Supervisor: Mahyar T. Moghaddam
 
 ## Hand-in (18 December 2026)
 
-The portfolio report, the screen recordings and the individual essays are handed in as files
-alongside the report. This repository holds the code, the Terraform, the CI pipeline, the
-§8 diagrams and the AI dossier that the report refers to.
+The portfolio report, the screen recordings and the screenshots are handed in through Digital
+Eksamen, and each member hands in an individual reflective essay. This repository holds the
+code, the Terraform, the CI pipeline, the §8 diagrams and the AI dossier that the report
+refers to.
 
 ## Repository layout
 
@@ -29,22 +30,10 @@ alongside the report. This repository holds the code, the Terraform, the CI pipe
 app/backend/        Flask REST API (Cloud Run)         – from the course GitLab repo
 app/frontend/       Remix frontend (Cloud Run)         – from the course GitLab repo
 terraform/          §6 Infrastructure as Code
-docs/exercises/     One markdown file per exercise section – drafts of the portfolio
 docs/architecture/  §8 diagrams (draw.io sources + PNG exports)
-ai-dossier/         Interaction log, failure journal, model comparison (Appendix A)
-essays/             Individual reflective essays (one per member)
+ai-dossier/         Interaction log, failure journal, model comparison and chat logs (Appendix A and B)
 .github/workflows/  CI pipeline: terraform fmt/validate + security scanning
 ```
-
-## Deliverables and deadlines
-
-| Component | Weight | When |
-|-----------|--------|------|
-| Mid-course evaluation – Security Review Board (§2–5) | 20% | 19 Oct 2026 |
-| Final evaluation – Architecture & Operations Review (§6–10) | 30% | 30 Nov 2026 |
-| Portfolio report (7–10 pages, excl. figures/appendices) | 30% | 18 Dec 2026 |
-| AI dossier | 10% | with portfolio |
-| Individual reflective essay (~2400 chars) | 10% | with portfolio |
 
 ## Proof of completion
 
